@@ -1,6 +1,6 @@
 // Rebuilds docs/mots-frequents.pdf from the site's word data. Run: node tools/make-wordlist-pdf.js
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();
-await p.goto(''file://'+require('path').resolve(__dirname,'..','index.html')');await p.waitForTimeout(500);
+await p.goto('file://'+require('path').resolve(__dirname,'..','index.html'));await p.waitForTimeout(500);
 const D=await p.evaluate(()=>({FREQ,VOCAB,IDIOMS,IDIOMS_C,cats:Object.keys(FREQ)}));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const CAT_EN={Verbes:"Verbs",Noms:"Nouns",Adjectifs:"Adjectives",Adverbes:"Adverbs",Expressions:"Linking words & expressions"};

@@ -19,6 +19,7 @@ Live site: https://furkanork.github.io/french-ligne-b/
 | `js/app.js` | All the logic: drills and typed answers, flashcards (spaced repetition), listening, speaking, navigation, conjugator, backup, writing tools |
 | `sw.js`, `manifest.json`, `icons/` | Install-as-app and offline support |
 | `tests/run.js` | Automated checks |
+| `docs/mots-frequents.pdf`, `tools/make-wordlist-pdf.js` | Printable word list, and the script that rebuilds it from the data (`node tools/make-wordlist-pdf.js`) |
 
 ## Common edits
 
