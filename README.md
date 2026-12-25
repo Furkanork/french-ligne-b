@@ -3,6 +3,8 @@
 A free, offline-capable French course laid out like a métro line: 16 B stations, then 8 C stations, plus daily practice (mixed drills, flashcards, listening, speaking).
 Live site: https://furkanork.github.io/french-ligne-b/
 
+**New here? Read [START.md](START.md)**: setup, a daily routine, the route to B1 and B2, and offline use.
+
 ## Where things live
 
 | File | What's in it |
@@ -16,7 +18,7 @@ Live site: https://furkanork.github.io/french-ligne-b/
 | `js/data/words.js` | Frequent words, topic vocabulary, idioms |
 | `js/data/writing.js` | Writing tasks, connector lists, level-up rewrites, annotated model texts |
 | `js/data/reading.js` | Lecture texts and questions, DALF synthesis practice, speaking prompts |
-| `js/app.js` | All the logic: drills and typed answers, flashcards (spaced repetition), listening, speaking, navigation, conjugator, backup, writing tools |
+| `js/app.js` | All the logic: drills and typed answers, flashcards (spaced repetition), listening, speaking, study-time tracker, site search, navigation, conjugator, backup, writing tools |
 | `sw.js`, `manifest.json`, `icons/` | Install-as-app and offline support |
 | `tests/run.js` | Automated checks |
 | `docs/kindle-workbook.pdf`, `tools/make-kindle-workbook.js` | 14-day write-in workbook at Kindle Scribe page size, built from the drill banks (`node tools/make-kindle-workbook.js`) |
@@ -32,8 +34,18 @@ Live site: https://furkanork.github.io/french-ligne-b/
 ## Tests
 
 ```
-npm i -D playwright && npx playwright install chromium   # once
-node tests/run.js
+npm install && npx playwright install chromium   # once
+npm test                                         # or: node tests/run.js
+SLOW=1 npm test                                  # same checks on a simulated slow phone
 ```
 
-The suite checks content consistency (every sentence translated, every drill complete), phone layouts, every drill, navigation, backup/restore, installability and offline mode.
+The suite checks:
+
+- content consistency: every sentence translated, every drill complete;
+- phone layouts and every drill;
+- typed-answer, dictation and conjugator marking;
+- the study-time tracker and site search;
+- navigation and every practice tab;
+- backup/restore;
+- installability, offline mode and the offline file list;
+- accessibility, with axe-core.

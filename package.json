@@ -1,0 +1,14 @@
+{
+  "name": "french-ligne-b",
+  "private": true,
+  "description": "Ligne B · Ligne C: a French course from A2 to C2, as an offline web app",
+  "scripts": {
+    "test": "node tests/run.js",
+    "pdf:words": "node tools/make-wordlist-pdf.js",
+    "pdf:workbook": "node tools/make-kindle-workbook.js"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.50.0"
+  }
+}

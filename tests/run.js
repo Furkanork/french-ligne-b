@@ -38,11 +38,14 @@ function serve() {
   async function page(opts = {}) {
     const ctx = await browser.newContext({ reducedMotion: "reduce", ...opts });
     const p = await ctx.newPage();
+    if (process.env.SLOW) { const c = await ctx.newCDPSession(p); await c.send("Emulation.setCPUThrottlingRate", { rate: 4 }); }  // SLOW=1 simulates a slow phone
     p.errs = [];
     p.on("pageerror", e => p.errs.push(e.message));
     p.on("dialog", d => d.accept());
     await p.goto(URL);
-    await p.waitForTimeout(600);
+    // wait until the app has actually started (route map drawn, test hooks present) instead of a fixed delay
+    await p.waitForFunction(() => window.LigneB && document.querySelectorAll("#route li").length > 0 && document.querySelector("#hubPanel *"), null, { timeout: 15000 });
+    await p.waitForTimeout(150);
     return { ctx, p };
   }
 
@@ -232,6 +235,23 @@ function serve() {
     const works = await p.evaluate(() => typeof STATIONS !== "undefined" && document.querySelectorAll("#route li").length === STATIONS.length);
     ok(works, "Works offline (page, styles and all scripts load from cache)");
     await ctx.close();
+  }
+
+  /* ---------- 8. accessibility (axe-core, if installed: npm i -D axe-core) ---------- */
+  let axePath = null;
+  try { axePath = require.resolve("axe-core/axe.min.js"); } catch (e) { if (process.env.AXE_PATH) axePath = process.env.AXE_PATH; }
+  if (!axePath) console.log("SKIP  Accessibility check (install axe-core to run it)");
+  else {
+    const AXE = fs.readFileSync(axePath, "utf8"), found = [];
+    for (const [name, opts] of [["phone", { ...devices["iPhone 13"] }], ["phone dark", { ...devices["iPhone 13"], colorScheme: "dark" }], ["desktop", { viewport: { width: 1280, height: 900 } }]]) {
+      const { ctx, p } = await page(opts);
+      await p.evaluate(() => { document.querySelectorAll(".fold").forEach(f => f.classList.remove("collapsed")); document.querySelectorAll("details").forEach(d => d.open = true); });
+      await p.addScriptTag({ content: AXE });
+      const v = await p.evaluate(async () => (await axe.run(document, { resultTypes: ["violations"] })).violations.map(v => `[${v.impact}] ${v.id}: ${v.nodes[0].target.join(" ")}`));
+      v.forEach(x => found.push(`${name}: ${x}`));
+      await ctx.close();
+    }
+    ok(!found.length, "Accessibility: no axe-core violations on phone, phone dark and desktop", found.slice(0, 6).join("\n      "));
   }
 
   await browser.close(); srv.close();
