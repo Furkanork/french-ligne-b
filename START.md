@@ -72,6 +72,7 @@ Short on time? Do just the **daily mix and flashcards** (20 minutes). That keeps
 | Train my ear | Listening → Dictation (slow, normal or fast) |
 | Train my mouth | Speaking → Shadowing, or a timed speaking prompt |
 | Write better | Atelier DELF → rewrites, model answers and the structure counter |
+| See what to work on | **Your weak spots**, below Today's practice: weakest stations, most-missed questions, one-tap drills |
 | Test myself | **Terminus B**, or **Terminus C** later |
 | Hide the English | The **English: on/off** button in the top bar |
 

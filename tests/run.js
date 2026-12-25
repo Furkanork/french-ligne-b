@@ -212,6 +212,23 @@ function serve() {
     await ctx.close();
   }
 
+  /* ---------- 5e. weak-spots report ranks stations by accuracy and drills most-missed questions ---------- */
+  {
+    const { ctx, p } = await page({ ...devices["iPhone 13"] });
+    const r = await p.evaluate(() => {
+      const ans = (k, n, right) => { const el = document.querySelector(`[data-drill="${k}"]`);
+        for (let i = 0; i < n; i++) { const o = [...el.querySelectorAll(".opt")];
+          if (!o.length) { el.querySelector(".typed-in").value = "zz"; el.querySelector('[data-act="check"]').click(); }
+          else (right(i) ? o.find(x => x.dataset.j === "0") : o.find(x => x.dataset.j !== "0")).click();
+          el.querySelector('[data-act="next"]').click(); } };
+      ans("subjonctif", 8, i => i % 4 === 0); ans("passe", 8, () => true); ans("pronoms", 8, i => i % 2 === 0);
+      document.querySelector('[data-weak="missed"]').click();
+      return { first: document.querySelector(".weak-bars .wb-name").textContent, drill: !!document.querySelector("#weakDrill .drill-q") };
+    });
+    ok(r.first === "Subjonctif" && r.drill && !p.errs.length, "Weak-spots report: weakest station first, most-missed drill runs", JSON.stringify(r));
+    await ctx.close();
+  }
+
   /* ---------- 6. backup round trip ---------- */
   {
     const { ctx, p } = await page({ ...devices["iPhone 13"], acceptDownloads: true });

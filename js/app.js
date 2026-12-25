@@ -174,6 +174,7 @@ function drill(el,getItems,opts={}){
 }
 function record(it,ok){
   const s=state.stats[it.k]||(state.stats[it.k]={a:0,c:0});s.a++;if(ok)s.c++;
+  if(!ok&&!it.noMist){const mm=store.get("lb-itemmiss",{}),key=it.k+":"+it.i;mm[key]=(mm[key]||0)+1;store.set("lb-itemmiss",mm)}
   if(it.noMist){save();renderProgress();return}
   const id=it.k+":"+it.i,today=dayNum();
   if(!ok){state.mistakes.add(id);mistSched[id]={b:0,d:today}}
@@ -845,8 +846,35 @@ $("#goalSel").value=goal;
 $("#goalSel").addEventListener("change",e=>{goal=e.target.value;store.set("lb-goal",goal);renderParcours()});
 document.querySelectorAll("[data-course]").forEach(b=>b.addEventListener("click",()=>{logTime("c",+b.dataset.course);toast(`Logged ${fmtMin(+b.dataset.course)} of course time.`)}));
 
+/* ---------- weak spots: accuracy by station, most-missed questions ---------- */
+function renderWeak(){
+  const box=$("#weakBody");if(!box)return;
+  const rows=STATIONS.map(s=>({s,st:state.stats[s.id]})).filter(r=>r.st&&r.st.a>=5).map(r=>({...r,acc:r.st.c/r.st.a})).sort((a,b)=>a.acc-b.acc);
+  const miss=Object.entries(store.get("lb-itemmiss",{})).map(([id,n])=>({it:byId(id),n})).filter(x=>x.it).sort((a,b)=>b.n-a.n).slice(0,5);
+  const total=Object.values(state.stats).reduce((t,s)=>t+s.a,0);
+  if(total<20||!rows.length){box.innerHTML=`<p class="small muted">Answer at least 20 questions (you're at ${total}), with 5 or more in a station, and your weak spots will show up here.</p>`;return}
+  const w=rows.slice(0,5);
+  box.innerHTML=`<span class="eyebrow">Weakest stations · drill accuracy</span>
+    <ul class="weak-bars">${w.map(r=>`<li><a href="#${r.s.id}" title="${esc(r.s.name)}: ${Math.round(r.acc*100)}% of ${r.st.a} answers"><span class="wb-name">${esc(r.s.name)}</span><span class="wb-track"><i style="width:${Math.max(2,r.acc*100)}%"></i></span><span class="wb-val">${Math.round(r.acc*100)}%</span></a></li>`).join("")}</ul>
+    <p class="small muted" style="margin:4px 0 10px">Of the stations where you've answered at least 5 questions. Your strongest: <b>${esc(rows[rows.length-1].s.name)}</b> (${Math.round(rows[rows.length-1].acc*100)}%).</p>
+    ${miss.length?`<span class="eyebrow">Most-missed questions</span><ol class="small weak-miss">${miss.map(x=>`<li>${esc(x.it.q.replace("___","…"))} <span class="muted">· missed ${x.n}×, ${esc(x.it.tag)}</span></li>`).join("")}</ol>`:""}
+    <div class="row" style="margin-top:10px"><button class="btn solid" type="button" data-weak="station">Drill ${esc(w[0].s.name)}</button>${miss.length?`<button class="btn" type="button" data-weak="missed">Drill my most-missed</button>`:""}</div>
+    <div id="weakDrill" style="margin-top:12px"></div>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-weak]");if(!b)return;
+  if(b.dataset.weak==="station"){
+    const rows=STATIONS.map(s=>({s,st:state.stats[s.id]})).filter(r=>r.st&&r.st.a>=5).sort((a,b)=>a.st.c/a.st.a-b.st.c/b.st.a);
+    const el=document.querySelector(`#${rows[0].s.id} [data-drill]`);if(el){const f=el.closest(".fold");if(f)f.classList.remove("collapsed");el.closest(".tool").scrollIntoView()}
+  }else{
+    const ids=Object.entries(store.get("lb-itemmiss",{})).sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x[0]);
+    const el=$("#weakDrill");el.innerHTML="<div></div>";drill(el.firstChild,()=>shuffle(ids.map(byId).filter(Boolean)),{doneText:(s,n)=>s===n?"All right this time. They'll leave this list as you keep getting them right in the daily mix.":"Keep going: the daily mix will bring these back."});
+  }
+});
+
 function renderToday(){
   if(!$("#today"))return;
+  try{renderWeak()}catch(e){}
   try{renderParcours()}catch(e){}
   const last=store.get("lb-last",null);
   const i=Math.max(0,STATIONS.findIndex(s=>s.id===last));
