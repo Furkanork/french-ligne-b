@@ -722,6 +722,54 @@ function updateNavHere(){
 const sheet=$("#sheet");
 function openSheet(){sheet.hidden=false;document.body.classList.add("sheet-open");const h=sheet.querySelector("a.here");(h||sheet.querySelector(".sheet-x")).focus({preventScroll:true});if(h)h.scrollIntoView({block:"center"})}
 function closeSheet(){sheet.hidden=true;document.body.classList.remove("sheet-open")}
+/* ---------- site-wide search ---------- */
+let SEARCH=null;
+const sNorm=s=>noAcc(String(s).toLowerCase().replace(/[’`]/g,"'"));
+function buildSearch(){
+  const items=[],where=el=>{const sec=el.closest("section.station,section.hub,section.parcours");const st=sec&&STATIONS.find(s=>s.id===sec.id);return st?st.name:sec&&sec.id==="entrainement"?"Practice":""};
+  STATIONS.forEach((s,i)=>items.push({type:"Station",name:s.name,fr:`${i+1}. ${s.name}`,en:`${s.sub}${TITLE_EN[s.id]?" · "+TITLE_EN[s.id]:""}`,go:()=>location.hash=s.id}));
+  document.querySelectorAll("section.station h3, section.station .eyebrow").forEach(h=>{if(h.closest("#fqList,#idiomGrid,#idiomGridC,#vocabGrid,[data-drill],[data-reading]"))return;
+    const t=h.textContent.trim();if(t.length>2)items.push({type:"Topic",fr:t,en:where(h),el:h})});
+  const seen=new Set();
+  document.querySelectorAll("section.station td, section.station li").forEach(c=>{if(c.closest("#fqList,#idiomGrid,#idiomGridC,#vocabGrid,[data-drill],[data-reading],#conjOut,#sheetList"))return;
+    if(c.querySelector("td,li"))return;const k=c.cloneNode(true);k.querySelectorAll(".gloss").forEach(g=>{g.textContent=` (${g.textContent.replace(/^\(|\)$/g,"")}) `});const t=k.textContent.replace(/\s+/g," ").replace(/ \)/g,")").replace(/ ([,.;])/g,"$1").trim();if(t.length<3||t.length>160||seen.has(t))return;seen.add(t);
+    items.push({type:"Note",fr:t,en:where(c),el:c})});
+  document.querySelectorAll("main button.fr[data-say]").forEach(b=>{if(b.closest("#fqList,#conjOut,[data-drill],[data-reading],#vocabGrid,#idiomGrid,#idiomGridC"))return;
+    const t=b.textContent.trim();items.push({type:"Sentence",fr:t,en:EN[t]||where(b),el:b})});
+  FQ.forEach(w=>items.push({type:"Word",fr:w.fr,en:w.en+(w.note?` · ${w.note.replace(/^!\s*/,"")}`:""),go:()=>{location.hash="frequents";const f=$("#fqSearch");f.value=w.fr;f.dispatchEvent(new Event("input"))}}));
+  VOCAB_ALL.forEach(v=>items.push({type:"Word",fr:v.fr,en:`${v.en} · ${v.t}`,find:()=>[...document.querySelectorAll("#vocabGrid td")].find(td=>td.textContent.trim().startsWith(v.fr))}));
+  [...IDIOMS,...IDIOMS_C].forEach(x=>items.push({type:"Idiom",fr:x[0],en:x[1],find:()=>[...document.querySelectorAll(".idiom h3")].find(h=>h.textContent.includes(x[0]))}));
+  items.forEach(it=>{it.k=sNorm(it.fr+" | "+it.en)});
+  return items;
+}
+function runSearch(q){
+  const box=$("#searchResults"),browse=$("#sheetBrowse");q=sNorm(q.trim());
+  if(q.length<2){box.hidden=true;browse.hidden=false;return}
+  SEARCH=SEARCH||buildSearch();
+  const words=q.split(/\s+/);
+  const W={Station:0,Word:.5,Idiom:.6,Topic:1,Sentence:1.5,Note:2.5};
+  const hits=SEARCH.map(it=>{if(!words.every(w=>it.k.includes(w)))return null;const f=sNorm(it.name||it.fr);
+      return [it,(f===q?0:f.startsWith(q)?1:f.includes(q)?2:3)+(W[it.type]||0)]})
+    .filter(Boolean).sort((a,b)=>a[1]-b[1]).slice(0,40);
+  browse.hidden=true;box.hidden=false;
+  box.innerHTML=hits.length?`<p class="small muted" style="margin:4px 2px 8px">${hits.length===40?"First 40":hits.length} result${hits.length>1?"s":""}</p><ul class="sr-list">${hits.map(([it],i)=>`<li><button type="button" data-hit="${i}"><span class="sr-type">${it.type}</span><b>${esc(it.fr)}</b><small>${esc(it.en)}</small></button></li>`).join("")}</ul>`
+    :`<p class="small" style="margin:8px 2px">Nothing found for “${esc(q)}”. Try fewer letters, or the English word.</p>`;
+  box._hits=hits.map(h=>h[0]);
+}
+function goTo(el){
+  const f=el.closest(".fold.collapsed");if(f)f.classList.remove("collapsed");
+  const d=el.closest("details");if(d)d.open=true;
+  el.scrollIntoView({block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2200);
+}
+$("#siteSearch").addEventListener("input",e=>runSearch(e.target.value));
+$("#searchResults").addEventListener("click",e=>{
+  const b=e.target.closest("[data-hit]");if(!b)return;const it=$("#searchResults")._hits[+b.dataset.hit];
+  closeSheet();
+  setTimeout(()=>{if(it.go)it.go();const el=it.el||(it.find&&it.find());if(el)goTo(el)},60);
+});
+function openSearch(){openSheet();const s=$("#siteSearch");s.focus({preventScroll:true});s.select()}
+$("#searchBtn").addEventListener("click",openSearch);
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.target.matches("input,textarea,select")&&sheet.hidden){e.preventDefault();openSearch()}});
 $("#navHere").addEventListener("click",openSheet);
 sheet.addEventListener("click",e=>{if(e.target===sheet||e.target.closest("[data-close]"))closeSheet()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeSheet()});

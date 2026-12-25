@@ -193,6 +193,19 @@ function serve() {
     await ctx.close();
   }
 
+  /* ---------- 5d. site search finds stations, words, table entries and jumps to them ---------- */
+  {
+    const { ctx, p } = await page({ ...devices["iPhone 13"] });
+    await p.click("#searchBtn");
+    const first = async q => { await p.fill("#siteSearch", q); await p.waitForTimeout(60); return p.evaluate(() => { const b = document.querySelector("#searchResults [data-hit] b"); return b ? b.textContent : ""; }); };
+    const r = [await first("subjonctif"), await first("emprunter"), await first("pommes"), await first("grosse")];
+    await p.fill("#siteSearch", "supporter"); await p.waitForTimeout(60); await p.click('[data-hit="0"]'); await p.waitForTimeout(500);
+    const filtered = await p.inputValue("#fqSearch");
+    ok(r[0] === "6. Subjonctif" && /emprunter/.test(r[1]) && /pommes/.test(r[2]) && /grosse/.test(r[3]) && filtered === "supporter" && !p.errs.length,
+       "Site search ranks stations first, finds words, table entries and idioms, and jumps to results", JSON.stringify(r) + " " + filtered);
+    await ctx.close();
+  }
+
   /* ---------- 6. backup round trip ---------- */
   {
     const { ctx, p } = await page({ ...devices["iPhone 13"], acceptDownloads: true });
