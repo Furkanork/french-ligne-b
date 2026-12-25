@@ -1123,6 +1123,10 @@ function markScrollers(){const used={};document.querySelectorAll(".scroll").forE
 addEventListener("load",markScrollers);let msT;addEventListener("resize",()=>{clearTimeout(msT);msT=setTimeout(markScrollers,200)});
 document.addEventListener("click",()=>setTimeout(markScrollers,50));
 
+/* ---------- start guide: open it when linked to ---------- */
+document.addEventListener("click",e=>{const a=e.target.closest('a[href="#guide"]');if(a){const g=$("#guide");g.open=true}});
+if(!store.get("lb-seen-guide",false)){const g=$("#guide");if(g&&!matchMedia("(max-width:700px)").matches)g.open=true;store.set("lb-seen-guide",true)}
+
 /* ---------- reset ---------- */
 let resetArmed=false;
 $("#resetAll").addEventListener("click",e=>{

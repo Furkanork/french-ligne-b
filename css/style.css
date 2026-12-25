@@ -573,3 +573,14 @@ p.read-text{line-height:1.75}
 .fh-btn{display:block;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;letter-spacing:inherit;text-transform:inherit}
 
 footer .offline-dl{max-width:640px;margin:0 auto 14px;font-size:.92rem}
+
+/* start guide */
+.guide-wrap{margin-top:14px}
+.guide summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"▾";margin-left:auto}
+.guide[open] summary::after{content:"▴"}
+.guide h3{font-size:1rem;margin:0 0 4px}
+.guide ol,.guide ul{padding-left:1.1em;margin:.2em 0}
+.guide-link{color:var(--ink);font-size:.92rem;font-weight:600}
+@media (min-width:701px){.guide-link{display:none}}
