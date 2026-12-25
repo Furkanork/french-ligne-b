@@ -79,7 +79,10 @@ function serve() {
       const C = [["acheter","fut",0,"j'achèterai"],["appeler","sub",0,"que j'appelle"],["appeler","sub",3,"que nous appelions"],["jeter","fut",0,"je jetterai"],
         ["geler","sub",2,"qu'il gèle"],["préférer","sub",0,"que je préfère"],["préférer","fut",0,"je préférerai"],["nettoyer","fut",0,"je nettoierai"],
         ["protéger","imp",0,"je protégeais"],["entrer","fut",0,"j'entrerai"],["créer","sub",0,"que je crée"],["téléphoner","sub",0,"que je téléphone"],
-        ["mourir","sub",0,"que je meure"],["recevoir","sub",5,"qu'ils reçoivent"],["venir","fut",0,"je viendrai"]];
+        ["mourir","sub",0,"que je meure"],["recevoir","sub",5,"qu'ils reçoivent"],["venir","fut",0,"je viendrai"],
+        ["faire","pres",4,"vous faites"],["interdire","pres",4,"vous interdisez"],["comprendre","pres",5,"ils comprennent"],["connaître","pres",2,"il connaît"],
+        ["ouvrir","pres",0,"j'ouvre"],["manger","pres",3,"nous mangeons"],["acheter","pres",0,"j'achète"],["appeler","pres",3,"nous appelons"],["finir","pres",5,"ils finissent"],
+        ["attendre","pres",2,"il attend"],["aller","pc",0,"je suis allé(e)"],["prendre","pc",0,"j'ai pris"],["offrir","pc",0,"j'ai offert"]];
       return C.filter(([v, t, i, e]) => LigneB.conjugate(v)[i][t] !== e).map(c => c.join(" "));
     });
     ok(!conj.length, "Conjugator: spelling-change and irregular verbs give the right forms", conj.join(" | "));

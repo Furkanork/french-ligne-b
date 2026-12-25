@@ -68,7 +68,7 @@ Short on time? Do just the **daily mix and flashcards** (20 minutes). That keeps
 | Practise grammar | The station's drill, then the daily mix |
 | Learn words | Flashcards, or the word list in **Mots fréquents** (tick the ones you know) |
 | Look something up fast | The **search button** in the top bar (or press **/** on a computer) |
-| Conjugate a verb | The conjugator in station 1: six tenses, including spelling changes like *j'achèterai* |
+| Conjugate a verb | The conjugator in station 1: eight tenses from the présent to the subjonctif, including spelling changes like *j'achète* and *j'achèterai* |
 | Train my ear | Listening → Dictation (slow, normal or fast) |
 | Train my mouth | Speaking → Shadowing, or a timed speaking prompt |
 | Write better | Atelier DELF → rewrites, model answers and the structure counter |

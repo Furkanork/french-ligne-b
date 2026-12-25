@@ -279,39 +279,39 @@ function dailyMix(n){
 const ETRE_V=new Set(["aller","venir","arriver","partir","entrer","sortir","monter","descendre","rester","tomber","retourner","rentrer","passer","naître","mourir","devenir","revenir","repartir"]);
 // "~" = prefix before the key (comprendre → com + prendre)
 const IRR={
-  "être":{ils:"",nous:"ét",fut:"ser",pp:"été",subj:["sois","sois","soit","soyons","soyez","soient"]},
-  "avoir":{ils:"",nous:"av",fut:"aur",pp:"eu",subj:["aie","aies","ait","ayons","ayez","aient"]},
-  "aller":{ils:"",nous:"all",fut:"ir",pp:"allé",subj:["aille","ailles","aille","allions","alliez","aillent"]},
-  "pouvoir":{ils:"",nous:"pouv",fut:"pourr",pp:"pu",subj:["puisse","puisses","puisse","puissions","puissiez","puissent"]},
-  "savoir":{ils:"",nous:"sav",fut:"saur",pp:"su",subj:["sache","saches","sache","sachions","sachiez","sachent"]},
-  "vouloir":{ils:"",nous:"voul",fut:"voudr",pp:"voulu",subj:["veuille","veuilles","veuille","voulions","vouliez","veuillent"]},
-  "devoir":{ils:"doiv",nous:"dev",fut:"devr",pp:"dû"},
-  "recevoir":{ils:"reçoiv",nous:"recev",fut:"recevr",pp:"reçu"},
-  "voir":{ils:"voi",nous:"voy",fut:"verr",pp:"vu"},
-  "croire":{ils:"croi",nous:"croy",fut:"croir",pp:"cru"},
-  "boire":{ils:"boiv",nous:"buv",fut:"boir",pp:"bu"},
-  "lire":{ils:"lis",nous:"lis",fut:"lir",pp:"lu"},
-  "vivre":{ils:"viv",nous:"viv",fut:"vivr",pp:"vécu"},
-  "naître":{ils:"naiss",nous:"naiss",fut:"naîtr",pp:"né"},
-  "mourir":{ils:"meur",nous:"mour",fut:"mourr",pp:"mort"},
-  "courir":{ils:"cour",nous:"cour",fut:"courr",pp:"couru"},
-  "partir":{ils:"part",nous:"part",fut:"partir",pp:"parti"},
-  "sortir":{ils:"sort",nous:"sort",fut:"sortir",pp:"sorti"},
-  "dormir":{ils:"dorm",nous:"dorm",fut:"dormir",pp:"dormi"},
-  "sentir":{ils:"sent",nous:"sent",fut:"sentir",pp:"senti"},
-  "servir":{ils:"serv",nous:"serv",fut:"servir",pp:"servi"},
-  "envoyer":{ils:"envoi",nous:"envoy",fut:"enverr",pp:"envoyé"},
-  "faire":{ils:"~fass",nous:"~fais",fut:"~fer",pp:"~fait",subj:["~fasse","~fasses","~fasse","~fassions","~fassiez","~fassent"]},
-  "prendre":{ils:"~prenn",nous:"~pren",fut:"~prendr",pp:"~pris"},
-  "venir":{ils:"~vienn",nous:"~ven",fut:"~viendr",pp:"~venu"},
-  "tenir":{ils:"~tienn",nous:"~ten",fut:"~tiendr",pp:"~tenu"},
-  "mettre":{ils:"~mett",nous:"~mett",fut:"~mettr",pp:"~mis"},
-  "dire":{ils:"~dis",nous:"~dis",fut:"~dir",pp:"~dit"},
-  "crire":{ils:"~criv",nous:"~criv",fut:"~crir",pp:"~crit"},
-  "duire":{ils:"~duis",nous:"~duis",fut:"~duir",pp:"~duit"},
-  "aître":{ils:"~aiss",nous:"~aiss",fut:"~aîtr",pp:"~u"},
-  "vrir":{ils:"~vr",nous:"~vr",fut:"~vrir",pp:"~vert"},
-  "frir":{ils:"~fr",nous:"~fr",fut:"~frir",pp:"~fert"}
+  "être":{pres:["suis","es","est","sommes","êtes","sont"],ils:"",nous:"ét",fut:"ser",pp:"été",subj:["sois","sois","soit","soyons","soyez","soient"]},
+  "avoir":{pres:["ai","as","a","avons","avez","ont"],ils:"",nous:"av",fut:"aur",pp:"eu",subj:["aie","aies","ait","ayons","ayez","aient"]},
+  "aller":{pres:["vais","vas","va","allons","allez","vont"],ils:"",nous:"all",fut:"ir",pp:"allé",subj:["aille","ailles","aille","allions","alliez","aillent"]},
+  "pouvoir":{pres:["peux","peux","peut","pouvons","pouvez","peuvent"],ils:"",nous:"pouv",fut:"pourr",pp:"pu",subj:["puisse","puisses","puisse","puissions","puissiez","puissent"]},
+  "savoir":{pres:["sais","sais","sait","savons","savez","savent"],ils:"",nous:"sav",fut:"saur",pp:"su",subj:["sache","saches","sache","sachions","sachiez","sachent"]},
+  "vouloir":{pres:["veux","veux","veut","voulons","voulez","veulent"],ils:"",nous:"voul",fut:"voudr",pp:"voulu",subj:["veuille","veuilles","veuille","voulions","vouliez","veuillent"]},
+  "devoir":{pres:["dois","dois","doit","devons","devez","doivent"],ils:"doiv",nous:"dev",fut:"devr",pp:"dû"},
+  "recevoir":{pres:["reçois","reçois","reçoit","recevons","recevez","reçoivent"],ils:"reçoiv",nous:"recev",fut:"recevr",pp:"reçu"},
+  "voir":{pres:["vois","vois","voit","voyons","voyez","voient"],ils:"voi",nous:"voy",fut:"verr",pp:"vu"},
+  "croire":{pres:["crois","crois","croit","croyons","croyez","croient"],ils:"croi",nous:"croy",fut:"croir",pp:"cru"},
+  "boire":{pres:["bois","bois","boit","buvons","buvez","boivent"],ils:"boiv",nous:"buv",fut:"boir",pp:"bu"},
+  "lire":{pres:["lis","lis","lit","lisons","lisez","lisent"],ils:"lis",nous:"lis",fut:"lir",pp:"lu"},
+  "vivre":{pres:["vis","vis","vit","vivons","vivez","vivent"],ils:"viv",nous:"viv",fut:"vivr",pp:"vécu"},
+  "naître":{pres:["nais","nais","naît","naissons","naissez","naissent"],ils:"naiss",nous:"naiss",fut:"naîtr",pp:"né"},
+  "mourir":{pres:["meurs","meurs","meurt","mourons","mourez","meurent"],ils:"meur",nous:"mour",fut:"mourr",pp:"mort"},
+  "courir":{pres:["cours","cours","court","courons","courez","courent"],ils:"cour",nous:"cour",fut:"courr",pp:"couru"},
+  "partir":{pres:["pars","pars","part","partons","partez","partent"],ils:"part",nous:"part",fut:"partir",pp:"parti"},
+  "sortir":{pres:["sors","sors","sort","sortons","sortez","sortent"],ils:"sort",nous:"sort",fut:"sortir",pp:"sorti"},
+  "dormir":{pres:["dors","dors","dort","dormons","dormez","dorment"],ils:"dorm",nous:"dorm",fut:"dormir",pp:"dormi"},
+  "sentir":{pres:["sens","sens","sent","sentons","sentez","sentent"],ils:"sent",nous:"sent",fut:"sentir",pp:"senti"},
+  "servir":{pres:["sers","sers","sert","servons","servez","servent"],ils:"serv",nous:"serv",fut:"servir",pp:"servi"},
+  "envoyer":{pres:["envoie","envoies","envoie","envoyons","envoyez","envoient"],ils:"envoi",nous:"envoy",fut:"enverr",pp:"envoyé"},
+  "faire":{pres:["~fais","~fais","~fait","~faisons","~faites","~font"],ils:"~fass",nous:"~fais",fut:"~fer",pp:"~fait",subj:["~fasse","~fasses","~fasse","~fassions","~fassiez","~fassent"]},
+  "prendre":{pres:["~prends","~prends","~prend","~prenons","~prenez","~prennent"],ils:"~prenn",nous:"~pren",fut:"~prendr",pp:"~pris"},
+  "venir":{pres:["~viens","~viens","~vient","~venons","~venez","~viennent"],ils:"~vienn",nous:"~ven",fut:"~viendr",pp:"~venu"},
+  "tenir":{pres:["~tiens","~tiens","~tient","~tenons","~tenez","~tiennent"],ils:"~tienn",nous:"~ten",fut:"~tiendr",pp:"~tenu"},
+  "mettre":{pres:["~mets","~mets","~met","~mettons","~mettez","~mettent"],ils:"~mett",nous:"~mett",fut:"~mettr",pp:"~mis"},
+  "dire":{pres:["~dis","~dis","~dit","~disons","~dites","~disent"],ils:"~dis",nous:"~dis",fut:"~dir",pp:"~dit"},
+  "crire":{pres:["~cris","~cris","~crit","~crivons","~crivez","~crivent"],ils:"~criv",nous:"~criv",fut:"~crir",pp:"~crit"},
+  "duire":{pres:["~duis","~duis","~duit","~duisons","~duisez","~duisent"],ils:"~duis",nous:"~duis",fut:"~duir",pp:"~duit"},
+  "aître":{pres:["~ais","~ais","~aît","~aissons","~aissez","~aissent"],ils:"~aiss",nous:"~aiss",fut:"~aîtr",pp:"~u"},
+  "vrir":{pres:["~vre","~vres","~vre","~vrons","~vrez","~vrent"],ils:"~vr",nous:"~vr",fut:"~vrir",pp:"~vert"},
+  "frir":{pres:["~fre","~fres","~fre","~frons","~frez","~frent"],ils:"~fr",nous:"~fr",fut:"~frir",pp:"~fert"}
 };
 const PFX_OK=new Set(["faire","prendre","venir","tenir","mettre","dire","crire","duire","aître","vrir","frir"]);
 const SUBJ_P=["que je","que tu","qu'il","que nous","que vous","qu'ils"];
@@ -343,7 +343,8 @@ function analyse(inf){
   const key=Object.keys(IRR).filter(k=>PFX_OK.has(k)&&inf.endsWith(k)).sort((a,b)=>b.length-a.length)[0];
   if(key){
     const pre=inf.slice(0,-key.length),d=IRR[key],r=s=>s.replace("~",pre);
-    return {er:false,ils:r(d.ils),nous:r(d.nous),fut:r(d.fut),pp:r(d.pp),subj:d.subj&&d.subj.map(r)};
+    const pres=d.pres&&d.pres.map(r);if(key==="dire"&&pre&&pre!=="re")pres[4]=pre+"disez";   // interdire → vous interdisez
+    return {er:false,ils:r(d.ils),nous:r(d.nous),fut:r(d.fut),pp:r(d.pp),subj:d.subj&&d.subj.map(r),pres};
   }
   if(/er$/.test(inf)&&inf.length>2){const st=inf.slice(0,-2);return Object.assign({er:true,ils:st,nous:st,fut:inf,pp:st+"é"},erStems(inf,st))}
   if(/oir$/.test(inf))return null;
@@ -356,12 +357,24 @@ function fixEr(st,end,er){
   if(/^[ao]/.test(end)){if(/g$/.test(st))return st+"e"+end;if(/c$/.test(st))return st.slice(0,-1)+"ç"+end}
   return st+end;
 }
+const AV_PRES=["ai","as","a","avons","avez","ont"],ET_PRES=["suis","es","est","sommes","êtes","sont"];
+function presOf(inf,a){
+  if(a.pres)return a.pres;
+  const st=inf.slice(0,-2);
+  if(a.er){const ch=a.ils;return [ch+"e",ch+"es",ch+"e",fixEr(st,"ons",true),st+"ez",ch+"ent"]}
+  if(/ir$/.test(inf))return [st+"is",st+"is",st+"it",st+"issons",st+"issez",st+"issent"];
+  if(/re$/.test(inf)){const t=/[dt]$/.test(st)?"":"t";return [st+"s",st+"s",st+t,st+"ons",st+"ez",st+"ent"]}
+  return null;
+}
 function conjugate(raw){
   const inf=raw.trim().toLowerCase().replace(/^(se |s')/,"");
   const a=analyse(inf);if(!a)return null;
   const etre=ETRE_V.has(inf);
   const agree=i=>etre?a.pp+(["(e)","(e)","(e)","(e)s","(e)(s)","(e)s"][i]):a.pp;
+  const pres=presOf(inf,a);
   return P.map((_,i)=>({
+    pres:pres?withP(i,pres[i]):"",
+    pc:withP(i,(etre?ET_PRES:AV_PRES)[i])+" "+agree(i),
     imp:withP(i,fixEr(a.nous,IMP_E[i],a.er)),
     pqp:withP(i,(etre?ET_IMP:AV_IMP)[i])+" "+agree(i),
     fut:withP(i,a.fut+FUT_E[i]),
@@ -377,8 +390,11 @@ function runConj(){
   const etre=r.pop().etre;
   const narrow=matchMedia("(max-width:700px)").matches;
   const t=(cols)=>narrow&&cols.length>2?t(cols.slice(0,2))+t(cols.slice(2)):`<div class="scroll"><table class="conj"><thead><tr><th><span class="sr-only">Person</span></th>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${r.map((x,i)=>`<tr><td>${LBL[i]}</td>${cols.map(c=>`<td>${fr(x[c[1]])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  out.innerHTML=(etre?`<p class="small muted">Uses <b>être</b> in compound tenses, so the participle agrees.</p>`:"")+
-    `<span class="eyebrow">Telling the past</span>`+t([["Imparfait <span class='gloss block'>was doing / used to do</span>","imp"],["Plus-que-parfait <span class='gloss block'>had done</span>","pqp"]])+
+  const inf=$("#conjIn").value.trim().toLowerCase().replace(/^(se |s')/,"");
+  const both=["monter","descendre","sortir","rentrer","passer","retourner"].includes(inf);
+  out.innerHTML=(etre?`<p class="small muted">Uses <b>être</b> in compound tenses, so the participle agrees.${both?` With a direct object it takes <b>avoir</b>: <i>j'ai ${inf==="passer"?"passé un examen":inf==="sortir"?"sorti le chien":inf==="monter"?"monté les valises":inf==="descendre"?"descendu l'escalier":inf==="rentrer"?"rentré le linge":"retourné la crêpe"}</i>.`:""}</p>`:"")+
+    `<span class="eyebrow">Now and the recent past</span>`+t([["Présent <span class='gloss block'>does / is doing</span>","pres"],["Passé composé <span class='gloss block'>did / has done</span>","pc"]])+
+    `<span class="eyebrow" style="margin-top:14px">Telling the past</span>`+t([["Imparfait <span class='gloss block'>was doing / used to do</span>","imp"],["Plus-que-parfait <span class='gloss block'>had done</span>","pqp"]])+
     `<span class="eyebrow" style="margin-top:14px">Plans, wishes, regrets</span>`+t([["Futur <span class='gloss block'>will do</span>","fut"],["Conditionnel <span class='gloss block'>would do</span>","con"],["Cond. passé <span class='gloss block'>would have done</span>","cp"],["Subjonctif <span class='gloss block'>(that) … do, after il faut que…</span>","sub"]]);
 }
 $("#conjIn").addEventListener("input",runConj);
@@ -402,7 +418,7 @@ document.addEventListener("click",e=>{
 
 /* ---------- conjugation sprint ---------- */
 const SPRINT_VERBS=["parler","manger","finir","attendre","choisir","répondre","arriver","rester","être","avoir","aller","faire","venir","pouvoir","vouloir","savoir","devoir","prendre","comprendre","mettre","dire","écrire","lire","voir","partir","sortir","connaître","boire","vivre","recevoir"];
-const TENSES=[["Imparfait","imp",1,"was doing"],["Futur","fut",1,"will do"],["Conditionnel","con",1,"would do"],["Subjonctif","sub",1,"that … do"],["Plus-que-parfait","pqp",0,"had done"],["Cond. passé","cp",0,"would have done"]];
+const TENSES=[["Présent","pres",1,"does / is doing"],["Passé composé","pc",1,"did / has done"],["Imparfait","imp",1,"was doing"],["Futur","fut",1,"will do"],["Conditionnel","con",1,"would do"],["Subjonctif","sub",1,"that … do"],["Plus-que-parfait","pqp",0,"had done"],["Cond. passé","cp",0,"would have done"]];
 const VERB_EN={parler:"to speak",manger:"to eat",finir:"to finish",attendre:"to wait",choisir:"to choose",répondre:"to answer",arriver:"to arrive",rester:"to stay",être:"to be",avoir:"to have",aller:"to go",faire:"to do / make",venir:"to come",pouvoir:"can",vouloir:"to want",savoir:"to know",devoir:"must",prendre:"to take",comprendre:"to understand",mettre:"to put",dire:"to say",écrire:"to write",lire:"to read",voir:"to see",partir:"to leave",sortir:"to go out",connaître:"to know (a person / place)",boire:"to drink",vivre:"to live",recevoir:"to receive"};
 const sprintState={on:new Set(TENSES.filter(t=>t[2]).map(t=>t[1])),score:0,tries:0,streak:0,best:store.get("frB.best",0)};
 const strip=s=>s.toLowerCase().replace(/’/g,"'").trim().replace(/\s+/g," ").replace(/^(que |qu')?(je |j'|tu |il |elle |on |nous |vous |ils |elles )/,"");
