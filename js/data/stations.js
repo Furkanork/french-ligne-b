@@ -13,7 +13,7 @@ const STATIONS=[
   {id:"raconter",name:"Raconter",sub:"reported speech",lv:"B2",c:"#FA9ABA"},
   {id:"causatif",name:"Faire faire",sub:"causative, questions",lv:"B2",c:"#5B6C8F"},
   {id:"frequents",name:"Mots fréquents",sub:"~360 core words",lv:"B1–B2",c:"#C9910D"},
-  {id:"vocabulaire",name:"Vocabulaire",sub:"6 exam topics",lv:"B1–B2",c:"#E19BDF"},
+  {id:"vocabulaire",name:"Vocabulaire",sub:"describing people + 6 topics",lv:"B1–B2",c:"#E19BDF"},
   {id:"expressions",name:"Expressions",sub:"20 idioms",lv:"B2",c:"#B6BD00"},
   {id:"boss",name:"Boss B2",sub:"last traps",lv:"B2",c:"#704B1C"},
   {id:"delf",name:"Atelier DELF",sub:"write + check",lv:"B1–B2",c:"#007852"},

@@ -82,7 +82,7 @@ section.cat{break-before:auto;margin-bottom:9mm}
 </div>
 ${D.cats.map(section).join("")}
 <div class="part">
-  <h1>Vocabulaire par thème</h1><p>${vocN} words for the six topics that come up most in DELF B1–B2 exams.</p>
+  <h1>Vocabulaire par thème</h1><p>${vocN} words: describing people, then the six topics that come up most in DELF B1–B2 exams.</p>
   <div class="topics">${D.VOCAB.map(g=>`<div class="topic"><h3>${esc(g.t)}</h3><table><tbody>${g.w.map(w=>`<tr><td>${esc(w[0])}</td><td>${esc(w[1])}</td></tr>`).join("")}</tbody></table></div>`).join("")}</div>
 </div>
 <div class="part">

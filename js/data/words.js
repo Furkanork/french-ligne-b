@@ -21,6 +21,8 @@ const FREQ={
 };
 
 const VOCAB=[
+ {t:"La personnalité",w:[["drôle", "funny"], ["intelligent / intelligente", "intelligent, clever"], ["cultivé / cultivée", "cultured, well-read"], ["intéressant / intéressante", "interesting"], ["sérieux / sérieuse", "serious, reliable"], ["ennuyeux / ennuyeuse", "boring"], ["jaloux / jalouse", "jealous"], ["optimiste", "optimistic"], ["protecteur / protectrice", "protective"], ["sympathique (sympa)", "nice, friendly (not 'sympathetic')"], ["doux / douce", "gentle, sweet; soft"], ["timide", "shy"], ["bavard / bavarde", "talkative"], ["généreux / généreuse", "generous"]]},
+ {t:"Le physique",w:[["beau / bel / belle", "good-looking, handsome, beautiful"], ["musclé / musclée", "muscular"], ["séduisant / séduisante", "attractive"], ["grand / grande", "tall (for a person)"], ["blond / blonde", "blond, fair-haired"], ["brun / brune", "dark-haired"], ["athlétique", "athletic"], ["gros / grosse", "fat, big (can sound rude about a person)"], ["petit / petite", "short (for a person), small"], ["mince", "slim"], ["sportif / sportive", "sporty"], ["dynamique", "energetic, lively"]]},
  {t:"Le travail",w:[["postuler à un poste","to apply for a job"],["un entretien d'embauche","a job interview"],["le télétravail","remote work"],["un CDI","a permanent contract"],["un CDD","a fixed-term contract"],["démissionner","to resign"],["les heures supplémentaires","overtime"],["le chômage","unemployment"],["une reconversion","a career change"],["être débordé","to be swamped"]]},
  {t:"L'environnement",w:[["le réchauffement climatique","global warming"],["les énergies renouvelables","renewable energy"],["trier ses déchets","to sort your rubbish"],["le gaspillage","waste (of food, energy…)"],["l'empreinte carbone","carbon footprint"],["les transports en commun","public transport"],["la biodiversité","biodiversity"],["une canicule","a heatwave"],["la sécheresse","drought"]]},
  {t:"Le numérique",w:[["les réseaux sociaux","social media"],["la vie privée","privacy"],["les données personnelles","personal data"],["être accro à","to be hooked on"],["une infox","fake news"],["le harcèlement en ligne","online harassment"],["un mot de passe","a password"],["une appli","an app"],["un écran","a screen"]]},
@@ -52,3 +54,19 @@ const IDIOMS=[
  ["il pleut des cordes","it's pouring","it's raining ropes"]
 ];
 
+
+/* Adjective agreement drill, added to the Vocabulaire drill. o[0] is right. */
+const ADJ_DRILLS=[
+ {q:"Ma sœur est très ___ . (sérieux)", o:["sérieuse","sérieux","sérieuxe"], e:"-eux → -euse in the feminine.", en:"My sister is very reliable."},
+ {q:"Elle est très ___ : elle court tous les matins. (sportif)", o:["sportive","sportif","sportife"], e:"-if → -ive in the feminine.", en:"She's very sporty: she runs every morning."},
+ {q:"Ma mère est très ___ . (protecteur)", o:["protectrice","protecteuse","protecteure"], e:"-teur → -trice in the feminine.", en:"My mother is very protective."},
+ {q:"C'est une ___ femme. (beau)", o:["belle","beau","bel"], e:"Feminine: belle.", en:"She's a beautiful woman."},
+ {q:"C'est un ___ homme. (beau)", o:["bel","beau","belle"], e:"Before a masculine noun starting with a vowel or silent h: bel.", en:"He's a handsome man."},
+ {q:"Elle a une voix très ___ . (doux)", o:["douce","douxe","douse"], e:"doux → douce (irregular).", en:"She has a very soft voice."},
+ {q:"Mes amies sont ___ . (jaloux)", o:["jalouses","jalouxes","jaloux"], e:"-oux → -ouse, plus -s for the plural.", en:"My friends are jealous."},
+ {q:"Mon frère est ___ : il mesure 1,90 m.", o:["grand","gros","long"], e:"For a person's height, grand = tall.", en:"My brother is tall: he's 1.90 m."},
+ {q:"« Sympa » means…", o:["nice, friendly","sympathetic","sad"], e:"A false friend: sympathetic (understanding) is compréhensif.", en:""},
+ {q:"« Mince » means…", o:["slim","short","weak"], e:"mince = slim (positive); maigre = skinny.", en:""},
+ {q:"Ma copine est très ___ . (généreux)", o:["généreuse","généreux","généreuxe"], e:"-eux → -euse.", en:"My girlfriend is very generous."},
+ {q:"Ce film est ___ : je me suis endormi. (boring)", o:["ennuyeux","ennuyé","ennuyer"], e:"ennuyeux = boring; ennuyé = bored, bothered.", en:"This film is boring: I fell asleep."},
+];

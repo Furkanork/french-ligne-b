@@ -551,3 +551,5 @@ p.read-text{line-height:1.75}
 .today-goal{display:block;padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:.9rem}
 @media (max-width:700px){.pc-stats{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:701px){.today-goal{display:none}}
+
+.verb-a td{white-space:normal;width:33%}

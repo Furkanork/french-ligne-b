@@ -192,6 +192,7 @@ function pickOthers(all,right,n){return shuffle(all.filter(x=>x!==right)).slice(
 const VOCAB_ALL=VOCAB.flatMap(g=>g.w.map(w=>({fr:w[0],en:w[1],t:g.t})));
 const VOCAB_EN=VOCAB_ALL.map(v=>v.en);
 BANKS.vocabulaire=VOCAB_ALL.map(v=>({q:`« ${v.fr} » means…`,o:[v.en,...pickOthers(VOCAB_EN,v.en,2)],e:`Topic: ${v.t}.`,say:v.fr}));
+BANKS.vocabulaire.push(...ADJ_DRILLS);
 const IDIOM_EN=IDIOMS.map(x=>x[1]);
 const IDIOMC_EN=IDIOMS_C.map(x=>x[1]);
 BANKS.expressionsc=IDIOMS_C.map(x=>({q:`« ${x[0]} » means…`,o:[x[1],...pickOthers(IDIOMC_EN,x[1],2)],e:`Word for word: "${x[2]}".`,say:x[0]}));
