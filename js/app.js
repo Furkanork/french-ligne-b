@@ -118,7 +118,7 @@ function checkTyped(it,val){
 }
 
 const MOBILE_Q=matchMedia("(max-width:700px)");
-window.LigneB={checkTyped,normAns};   // used by tests/run.js
+window.LigneB={checkTyped,normAns,get conjugate(){return conjugate}};   // used by tests/run.js
 function drill(el,getItems,opts={}){
   let items,idx,score,answered;
   function start(){items=getItems();idx=0;score=0;if(!items.length){el.innerHTML=opts.empty||"<p>Nothing to practise here yet.</p>";return}show()}
@@ -324,6 +324,20 @@ function withP(i,f,subj){
   if(subj){if(i===0&&vowel(f))return "que j'"+f;if((i===2||i===5)&&false)return"";return SUBJ_P[i]+" "+f}
   return i===0&&vowel(f)?"j'"+f:P[i]+" "+f;
 }
+/* spelling-change -er verbs: the stem changes before a silent e (je/tu/il/ils in the subjonctif, and the futur/conditionnel) */
+const E_GRAVE_EL_ET=new Set(["acheter","racheter","geler","dégeler","congeler","surgeler","peler","modeler","harceler","ciseler","démanteler","écarteler","marteler","crocheter","fureter","haleter","corseter"]);
+function erStems(inf,st){
+  let m;
+  if(/[ou]yer$/.test(inf)){const s2=st.slice(0,-1)+"i";return {ils:s2,fut:s2+"er"}}            // nettoyer → nettoie, nettoierai
+  if(/ayer$/.test(inf)){const s2=st.slice(0,-1)+"i";return {ils:s2,fut:s2+"er"}}               // payer → paie, paierai (paye, payerai also correct)
+  if((m=st.match(/^(.*)e([^aeiouyéèêëh])$/))){                                                     // e + one consonant
+    const [,pre,c]=m;
+    if((c==="l"||c==="t")&&!E_GRAVE_EL_ET.has(inf)){const s2=pre+"e"+c+c;return {ils:s2,fut:s2+"er"}}  // appeler → appelle, appellerai
+    const s2=pre+"è"+c;return {ils:s2,fut:s2+"er"};                                                // acheter → achète, achèterai
+  }
+  if((m=st.match(/^(.*)é([^aeiouyéèêë]+)$/))){const [,pre,c]=m;return {ils:pre+"è"+c}}            // préférer → préfère (futur keeps é)
+  return {};
+}
 function analyse(inf){
   if(IRR[inf]&&!PFX_OK.has(inf))return Object.assign({er:false},IRR[inf]);
   const key=Object.keys(IRR).filter(k=>PFX_OK.has(k)&&inf.endsWith(k)).sort((a,b)=>b.length-a.length)[0];
@@ -331,7 +345,7 @@ function analyse(inf){
     const pre=inf.slice(0,-key.length),d=IRR[key],r=s=>s.replace("~",pre);
     return {er:false,ils:r(d.ils),nous:r(d.nous),fut:r(d.fut),pp:r(d.pp),subj:d.subj&&d.subj.map(r)};
   }
-  if(/er$/.test(inf)&&inf.length>2){const st=inf.slice(0,-2);return {er:true,ils:st,nous:st,fut:inf,pp:st+"é"}}
+  if(/er$/.test(inf)&&inf.length>2){const st=inf.slice(0,-2);return Object.assign({er:true,ils:st,nous:st,fut:inf,pp:st+"é"},erStems(inf,st))}
   if(/oir$/.test(inf))return null;
   if(/ir$/.test(inf)&&inf.length>2){const st=inf.slice(0,-2);return {er:false,ils:st+"iss",nous:st+"iss",fut:inf,pp:st+"i"}}
   if(/re$/.test(inf)&&inf.length>2){const st=inf.slice(0,-2);return {er:false,ils:st,nous:st,fut:inf.slice(0,-1),pp:st+"u"}}
