@@ -675,7 +675,7 @@ function openTab(tab){
 }
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>openTab(t.dataset.tab)));
 $("#ansMode").value=ansMode;
-document.querySelectorAll("[data-addmin]").forEach(b=>b.addEventListener("click",()=>{logListen(+b.dataset.addmin);toast(`Logged ${b.dataset.addmin} minutes of real French. Bravo !`)}));
+document.querySelectorAll("[data-addmin]").forEach(b=>b.addEventListener("click",()=>{logListen(+b.dataset.addmin);logTime("r",+b.dataset.addmin);toast(`Logged ${b.dataset.addmin} minutes of real French. Bravo !`)}));
 renderListenLog();
 $("#ansMode").addEventListener("change",e=>{ansMode=e.target.value;store.set("lb-ansmode",ansMode);const cur=document.querySelector('.tab[aria-selected="true"]');if(cur&&["mix","err"].includes(cur.dataset.tab))openTab(cur.dataset.tab);toast(ansMode==="typed"?"You'll type every answer that can be typed.":ansMode==="mc"?"Tap mode: multiple choice everywhere.":"Questions switch to typing after you get them right twice.")});
 
@@ -723,8 +723,52 @@ document.querySelector(".bottombar").addEventListener("click",e=>{
 /* ---------- phone layout helpers ---------- */
 const MOBILE=matchMedia("(max-width:700px)");
 /* today card: continue where you left off */
+/* ---------- study time: active minutes here + logged course and real-French time ---------- */
+const TIME=store.get("lb-time",{});                 // day -> {a: seconds active here, c: course minutes, r: real-French minutes}
+const GOALS={B1:{h:160,range:"120–200"},B2:{h:425,range:"350–500"}};
+let goal=store.get("lb-goal","B1"),lastAct=0,timeDirty=false;
+const dayMin=d=>{const t=TIME[d];return t?(t.a||0)/60+(t.c||0)+(t.r||0):0};
+const fmtMin=m=>{m=Math.round(m);if(m<60)return `${m} min`;const h=Math.floor(m/60),r=m%60;return r?`${h} h ${String(r).padStart(2,"0")}`:`${h} h`};
+function logTime(kind,min){const d=dayNum(),t=TIME[d]||(TIME[d]={});t[kind]=(t[kind]||0)+min;store.set("lb-time",TIME);renderParcours()}
+function activity(){
+  if(document.hidden)return;
+  const now=Date.now(),gap=now-lastAct;
+  if(lastAct&&gap<1000)return;                        // ignore bursts (scrolling fires many events)
+  if(lastAct&&gap<120000){const d=dayNum(),t=TIME[d]||(TIME[d]={});t.a=(t.a||0)+gap/1000;timeDirty=true}
+  lastAct=now;
+}
+["pointerdown","keydown","input","scroll"].forEach(ev=>addEventListener(ev,activity,{passive:true,capture:true}));
+document.addEventListener("visibilitychange",()=>{if(document.hidden){lastAct=0;if(timeDirty){store.set("lb-time",TIME);timeDirty=false}}});
+setInterval(()=>{if(timeDirty){store.set("lb-time",TIME);timeDirty=false;renderParcours()}},20000);
+addEventListener("pagehide",()=>{if(timeDirty)store.set("lb-time",TIME)});
+function renderParcours(){
+  if(!$("#parcours"))return;
+  const t=dayNum();
+  let week=0;for(let i=0;i<7;i++)week+=dayMin(t-i);
+  const total=Object.keys(TIME).reduce((s,d)=>s+dayMin(+d),0);
+  let streak=0,i=dayMin(t)>=10?0:1;while(dayMin(t-i)>=10){streak++;i++}
+  $("#pcToday").textContent=fmtMin(dayMin(t));$("#pcWeek").textContent=fmtMin(week);
+  $("#pcTotal").textContent=total<60?fmtMin(total):`${(total/60).toFixed(1).replace(".0","")} h`;$("#pcStreak").textContent=streak;
+  const G=GOALS[goal],pct=Math.min(100,total/60/G.h*100);
+  $("#pcBar").firstElementChild.style.width=pct+"%";$("#pcBar").setAttribute("aria-valuenow",Math.round(pct));
+  let pace=0;for(let k=0;k<14;k++)pace+=dayMin(t-k);pace=pace/2/60;          // hours per week, over the last 2 weeks
+  const left=Math.max(0,G.h-total/60);
+  $("#pcGoalTxt").innerHTML=`<b>${pct<1&&total>0?"<1":Math.round(pct)}%</b> of the way to ${goal} (about ${G.h} h; realistic range ${G.range} h). `+
+    (left<=0?"Goal reached: time for the DELF.":pace>=.5?`At your pace of ${pace.toFixed(1)} h a week, about <b>${Math.ceil(left/pace)} weeks</b> to go.`:"Study for a few days and your pace and finish date will appear here.");
+  const days=[...Array(7)].map((_,k)=>t-6+k),vals=days.map(dayMin),max=Math.max(30,...vals);
+  const label=d=>new Date(d*864e5).toLocaleDateString("fr-FR",{weekday:"short",timeZone:"UTC"}).replace(".","");
+  $("#pcChart").innerHTML=days.map((d,k)=>`<div class="wk-col${d===t?" wk-today":""}" tabindex="0" data-tip="${label(d)} · ${fmtMin(vals[k])}" aria-label="${label(d)}: ${fmtMin(vals[k])}" style="--h:${vals[k]?Math.max(3,vals[k]/max*100):0}%">
+    ${d===t&&vals[k]>=1?`<span class="wk-val">${fmtMin(vals[k])}</span>`:""}<i></i><span class="wk-day">${label(d)}</span></div>`).join("");
+  $("#pcTable").textContent="Study time, last 7 days: "+days.map((d,k)=>`${label(d)} ${fmtMin(vals[k])}`).join(", ")+".";
+  const tg=$("#todayGoal");if(tg)tg.innerHTML=`<b>${fmtMin(week)}</b> studied in the last 7 days · ${goal} goal <b>${Math.round(pct)}%</b> →`;
+}
+$("#goalSel").value=goal;
+$("#goalSel").addEventListener("change",e=>{goal=e.target.value;store.set("lb-goal",goal);renderParcours()});
+document.querySelectorAll("[data-course]").forEach(b=>b.addEventListener("click",()=>{logTime("c",+b.dataset.course);toast(`Logged ${fmtMin(+b.dataset.course)} of course time.`)}));
+
 function renderToday(){
   if(!$("#today"))return;
+  try{renderParcours()}catch(e){}
   const last=store.get("lb-last",null);
   const i=Math.max(0,STATIONS.findIndex(s=>s.id===last));
   const st=STATIONS[i];

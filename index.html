@@ -34,6 +34,7 @@
     <a class="today-go" id="todayGo" href="#passe"><small id="todayLbl">Start here</small><b id="todayName">1. Le passé</b><span aria-hidden="true">→</span></a>
     <button class="today-mix" type="button" data-go="practice"><b>Today's practice</b><small id="todayMeta">10 questions · about 10 minutes</small></button>
     <div class="today-stats"><span><b id="tsCleared">0</b>/<span id="tsTotal">13</span> stations</span><span><b id="tsErr">0</b> mistakes due</span><span><b id="tsCards">0</b> cards due</span><span><b id="tsDone">0</b>/10 today</span></div>
+    <a class="today-goal" id="todayGoal" href="#parcours"></a>
     <a class="bk-remind" id="bkRemind" href="#backup" hidden>Back up your progress: last backup <span id="bkAge">never</span> →</a>
     <button class="about-btn" type="button" id="aboutBtn" aria-expanded="false">About this course ▾</button>
   </div>
@@ -91,6 +92,41 @@
     </div>
     <div class="row" style="margin-top:6px"><span class="small">I listened to real French for:</span><button class="btn" type="button" data-addmin="10">10 min</button><button class="btn" type="button" data-addmin="20">20 min</button><button class="btn" type="button" data-addmin="45">45 min</button></div>
   </details>
+</section>
+
+<section class="wrap parcours" id="parcours" aria-labelledby="parcoursTitle">
+  <div class="card">
+    <div class="hub-head">
+      <div>
+        <span class="eyebrow">Mon parcours · your study time</span>
+        <h2 id="parcoursTitle">Hours toward your goal</h2>
+      </div>
+      <label class="small">Goal <select id="goalSel">
+        <option value="B1">B1 · about 160 h from mid-A2</option>
+        <option value="B2">B2 · about 425 h from mid-A2</option>
+      </select></label>
+    </div>
+    <div class="pc-stats">
+      <div><b id="pcToday">0 min</b>today</div>
+      <div><b id="pcWeek">0 min</b>last 7 days</div>
+      <div><b id="pcTotal">0 h</b>in total</div>
+      <div><b id="pcStreak">0</b>day streak</div>
+    </div>
+    <div class="goal"><div class="goalbar" id="pcBar" role="progressbar" aria-labelledby="pcGoalTxt" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <p class="small" id="pcGoalTxt" style="margin:6px 0 0"></p></div>
+    <span class="eyebrow" style="margin-top:14px">Last 7 days</span>
+    <div class="week" id="pcChart" aria-describedby="pcTable"></div>
+    <p class="sr-only" id="pcTable"></p>
+    <div class="row" style="margin-top:12px"><span class="small">I also studied in my course or class for:</span>
+      <button class="btn" type="button" data-course="30">30 min</button><button class="btn" type="button" data-course="60">1 h</button><button class="btn" type="button" data-course="90">1 h 30</button></div>
+    <details class="small" style="margin-top:10px"><summary style="cursor:pointer">How this is counted</summary>
+      <ul>
+        <li><b>On this site</b>, time counts while you're active: answering, typing, flipping cards, scrolling a lesson. Pauses longer than 2 minutes don't count.</li>
+        <li><b>Your course</b> and <b>real French</b> (the listening buttons above) count when you log them.</li>
+        <li>The goals are estimates for a mid-A2 learner who already speaks English, Dutch and German: B1 in roughly 120–200 hours, B2 in roughly 350–500. Treat them as a compass, not a promise.</li>
+      </ul>
+    </details>
+  </div>
 </section>
 
 

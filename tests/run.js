@@ -168,6 +168,23 @@ function serve() {
     await ctx.close();
   }
 
+  /* ---------- 5c. study-time tracker counts active time, ignores long pauses ---------- */
+  {
+    const { ctx, p } = await page({ ...devices["iPhone 13"] });
+    const r = await p.evaluate(() => {
+      localStorage.removeItem("lb-time");
+      const real = Date.now; let off = 0; Date.now = () => real() + off;
+      const tick = ms => { off += ms; document.dispatchEvent(new Event("pointerdown", { bubbles: true })); };
+      tick(0); for (let i = 0; i < 4; i++) tick(30000);   // 2 active minutes
+      tick(600000); tick(30000);                         // a 10-minute pause (ignored), then 30 s
+      document.querySelector('[data-course="30"]').click();
+      Date.now = real;
+      return document.getElementById("pcToday").textContent;
+    });
+    ok(r === "33 min", "Study-time tracker: 2.5 active minutes + 30 logged = 33 min, long pause ignored", `showed ${r}`);
+    await ctx.close();
+  }
+
   /* ---------- 6. backup round trip ---------- */
   {
     const { ctx, p } = await page({ ...devices["iPhone 13"], acceptDownloads: true });
