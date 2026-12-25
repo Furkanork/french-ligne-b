@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free French course from A2 to C2 that works offline: grammar stations, typed drills, flashcards with spaced repetition, listening dictation, speaking practice and DELF/DALF prep.">
+<meta property="og:title" content="Ligne B · C: French from A2 to C2">
+<meta property="og:description" content="Grammar stations, drills, flashcards, listening and speaking practice. Free, offline, no account.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icons/icon-512.png">
 <title>Ligne B · C — French A2 → C2</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1b2463">
@@ -13,7 +18,8 @@
 <meta name="apple-mobile-web-app-title" content="Ligne B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -1254,14 +1260,14 @@
 </footer>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/data/stations.js"></script>
-<script src="js/data/words.js"></script>
-<script src="js/data/drills.js"></script>
-<script src="js/data/drills-more.js"></script>
-<script src="js/data/english.js"></script>
-<script src="js/data/writing.js"></script>
-<script src="js/data/reading.js"></script>
-<script src="js/app.js"></script>
+<script defer src="js/data/stations.js"></script>
+<script defer src="js/data/words.js"></script>
+<script defer src="js/data/drills.js"></script>
+<script defer src="js/data/drills-more.js"></script>
+<script defer src="js/data/english.js"></script>
+<script defer src="js/data/writing.js"></script>
+<script defer src="js/data/reading.js"></script>
+<script defer src="js/app.js"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   navigator.serviceWorker.register("sw.js").catch(() => {});

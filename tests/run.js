@@ -101,6 +101,7 @@ function serve() {
   /* ---------- 2. phone layouts ---------- */
   for (const dev of ["iPhone 13", "Pixel 7"]) {
     const { ctx, p } = await page({ ...devices[dev] });
+    await p.addStyleTag({ content: ".station{content-visibility:visible!important}" });   // measure all stations, not just the visible ones
     const r = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     ok(r[0] <= r[1], `${dev}: nothing overflows sideways`, `page ${r[0]}px wide on a ${r[1]}px screen`);
     ok(!p.errs.length, `${dev}: no script errors`, p.errs.join("; "));
@@ -218,7 +219,8 @@ function serve() {
     const r = await p.evaluate(() => {
       const ans = (k, n, right) => { const el = document.querySelector(`[data-drill="${k}"]`);
         for (let i = 0; i < n; i++) { const o = [...el.querySelectorAll(".opt")];
-          if (!o.length) { el.querySelector(".typed-in").value = "zz"; el.querySelector('[data-act="check"]').click(); }
+          if (!o.length) { const qt = el.querySelector(".drill-q").textContent, it = BANKS[k].find(x => x.type === "typed" && qt.startsWith(x.q.slice(0, 25)));
+            el.querySelector(".typed-in").value = right(i) && it ? it.a[0] : "zz"; el.querySelector('[data-act="check"]').click(); }
           else (right(i) ? o.find(x => x.dataset.j === "0") : o.find(x => x.dataset.j !== "0")).click();
           el.querySelector('[data-act="next"]').click(); } };
       ans("subjonctif", 8, i => i % 4 === 0); ans("passe", 8, () => true); ans("pronoms", 8, i => i % 2 === 0);
@@ -239,7 +241,10 @@ function serve() {
     const file = path.join(require("os").tmpdir(), `lb-test-${Date.now()}.json`); await dl.saveAs(file);
     await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(400);
     await p.setInputFiles("#bkPick", file); await p.waitForLoadState(); await p.waitForTimeout(800);
-    ok((await snap()) === before, "Backup file restores progress exactly");
+    const after = await snap();
+    const diff = (() => { const A = Object.fromEntries(JSON.parse(before)), B = Object.fromEntries(JSON.parse(after));
+      return [...new Set([...Object.keys(A), ...Object.keys(B)])].filter(k => A[k] !== B[k]).map(k => `${k}: ${String(A[k]).slice(0, 60)} → ${String(B[k]).slice(0, 60)}`); })();
+    ok(!diff.length, "Backup file restores progress exactly", diff.join("\n      "));
     fs.unlinkSync(file);
     await ctx.close();
   }
@@ -265,6 +270,7 @@ function serve() {
     const AXE = fs.readFileSync(axePath, "utf8"), found = [];
     for (const [name, opts] of [["phone", { ...devices["iPhone 13"] }], ["phone dark", { ...devices["iPhone 13"], colorScheme: "dark" }], ["desktop", { viewport: { width: 1280, height: 900 } }]]) {
       const { ctx, p } = await page(opts);
+      await p.addStyleTag({ content: ".station{content-visibility:visible!important}" });
       await p.evaluate(() => { document.querySelectorAll(".fold").forEach(f => f.classList.remove("collapsed")); document.querySelectorAll("details").forEach(d => d.open = true); });
       await p.addScriptTag({ content: AXE });
       const v = await p.evaluate(async () => (await axe.run(document, { resultTypes: ["violations"] })).violations.map(v => `[${v.impact}] ${v.id}: ${v.nodes[0].target.join(" ")}`));

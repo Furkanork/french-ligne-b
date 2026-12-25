@@ -598,3 +598,6 @@ footer .offline-dl{max-width:640px;margin:0 auto 14px;font-size:.92rem}
 .weak-miss{padding-left:1.2em;margin:.3em 0}
 .weak-miss li{margin:.25em 0}
 .card .weak-bars{padding:0;margin-left:0}
+
+/* skip layout work for stations that are off-screen until you scroll near them */
+.station{content-visibility:auto;contain-intrinsic-size:auto 1800px}

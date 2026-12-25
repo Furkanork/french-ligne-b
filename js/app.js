@@ -4,9 +4,10 @@
 
 
 /* ---------- storage ---------- */
+let restoring=false;   // set while a backup is being restored, so nothing in memory overwrites it on reload
 const store={
   get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
-  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  set(k,v){if(restoring)return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
 const hot=(window.claude&&window.claude.hot)||null;
 const hotData=(hot&&hot.data)||{};
@@ -695,7 +696,9 @@ function renderListenLog(){
 function openTab(tab){
   if(typeof stopRec==="function")stopRec();
   const am=document.querySelector(".ans-mode");if(am)am.hidden=!["mix","err"].includes(tab);
-  const tb=document.querySelector(`.tab[data-tab="${tab}"]`);if(tb){const row=tb.parentElement;if(tb.offsetLeft<row.scrollLeft||tb.offsetLeft+tb.offsetWidth>row.scrollLeft+row.clientWidth)row.scrollLeft=tb.offsetLeft-14}
+  const tb=document.querySelector(`.tab[data-tab="${tab}"]`);
+  // keep the chosen tab visible in the swipeable row; measured in the next frame so it doesn't force an extra page layout
+  if(tb&&tb.previousElementSibling)requestAnimationFrame(()=>{const row=tb.parentElement;if(tb.offsetLeft<row.scrollLeft||tb.offsetLeft+tb.offsetWidth>row.scrollLeft+row.clientWidth)row.scrollLeft=tb.offsetLeft-14});
   document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.tab===tab));
   const panel=$("#hubPanel");panel.innerHTML="<div></div>";const el=panel.firstChild;
   if(tab==="mix")drill(el,()=>dailyMix(10),{doneText:(s,n)=>s>=8?"Strong session. Come back tomorrow for a new mix.":"Your misses are in <b>Mes erreurs</b>. Clear them before tomorrow's mix."});
@@ -806,6 +809,7 @@ const MOBILE=matchMedia("(max-width:700px)");
 /* ---------- study time: active minutes here + logged course and real-French time ---------- */
 const TIME=store.get("lb-time",{});                 // day -> {a: seconds active here, c: course minutes, r: real-French minutes}
 const GOALS={B1:{h:160,range:"120–200"},B2:{h:425,range:"350–500"}};
+const DAY_FMT=new Intl.DateTimeFormat("fr-FR",{weekday:"short",timeZone:"UTC"});
 let goal=store.get("lb-goal","B1"),lastAct=0,timeDirty=false;
 const dayMin=d=>{const t=TIME[d];return t?(t.a||0)/60+(t.c||0)+(t.r||0):0};
 const fmtMin=m=>{m=Math.round(m);if(m<60)return `${m} min`;const h=Math.floor(m/60),r=m%60;return r?`${h} h ${String(r).padStart(2,"0")}`:`${h} h`};
@@ -836,7 +840,7 @@ function renderParcours(){
   $("#pcGoalTxt").innerHTML=`<b>${pct<1&&total>0?"<1":Math.round(pct)}%</b> of the way to ${goal} (about ${G.h} h; realistic range ${G.range} h). `+
     (left<=0?"Goal reached: time for the DELF.":pace>=.5?`At your pace of ${pace.toFixed(1)} h a week, about <b>${Math.ceil(left/pace)} weeks</b> to go.`:"Study for a few days and your pace and finish date will appear here.");
   const days=[...Array(7)].map((_,k)=>t-6+k),vals=days.map(dayMin),max=Math.max(30,...vals);
-  const label=d=>new Date(d*864e5).toLocaleDateString("fr-FR",{weekday:"short",timeZone:"UTC"}).replace(".","");
+  const label=d=>DAY_FMT.format(new Date(d*864e5)).replace(".","");
   $("#pcChart").innerHTML=days.map((d,k)=>`<div class="wk-col${d===t?" wk-today":""}" tabindex="0" data-tip="${label(d)} · ${fmtMin(vals[k])}" aria-label="${label(d)}: ${fmtMin(vals[k])}" style="--h:${vals[k]?Math.max(3,vals[k]/max*100):0}%">
     ${d===t&&vals[k]>=1?`<span class="wk-val">${fmtMin(vals[k])}</span>`:""}<i></i><span class="wk-day">${label(d)}</span></div>`).join("");
   $("#pcTable").textContent="Study time, last 7 days: "+days.map((d,k)=>`${label(d)} ${fmtMin(vals[k])}`).join(", ")+".";
@@ -952,7 +956,11 @@ document.querySelectorAll("p").forEach(p=>{
 /* a single translation in a list item or table cell goes on its own line (phones) */
 document.querySelectorAll("li,td").forEach(c=>{const g=c.querySelectorAll(":scope > .gloss:not(.block)");if(g.length===1)g[0].classList.add("own-line")});
 /* remember the station you're in */
-function rememberHere(){if(STATIONS.some(s=>s.id===hereId))store.set("lb-last",hereId)}
+// remember a station only after you've stayed on it for 3 seconds, so scrolling past (or the browser
+// restoring the scroll position after a reload) doesn't change where "Continue" takes you
+let rememberT;
+function rememberHere(){clearTimeout(rememberT);const id=hereId;if(!STATIONS.some(s=>s.id===id))return;
+  rememberT=setTimeout(()=>{if(hereId===id&&!document.hidden)store.set("lb-last",id)},3000)}
 /* after answering on a phone, bring the explanation into view */
 document.addEventListener("click",e=>{
   const o=e.target.closest(".opt");if(!o||!MOBILE.matches)return;
@@ -977,9 +985,10 @@ function bkApply(obj){
   if(!obj||obj.app!=="ligne-b"||typeof obj.data!=="object")throw new Error("This isn't a Ligne B backup.");
   const n=Object.keys(obj.data).length;
   if(!confirm(`Restore the backup from ${new Date(obj.date).toLocaleString()}? It replaces the progress in this browser (${n} items).`))return;
+  restoring=true;
   Object.keys(localStorage).filter(BK_KEYS).forEach(k=>localStorage.removeItem(k));
   Object.entries(obj.data).forEach(([k,v])=>{if(BK_KEYS(k))localStorage.setItem(k,v)});
-  store.set("lb-backup",Date.now());location.reload();
+  localStorage.setItem("lb-backup",JSON.stringify(Date.now()));location.reload();
 }
 $("#bkFile").addEventListener("click",()=>{
   const blob=new Blob([JSON.stringify(bkCollect())],{type:"application/json"});
@@ -1159,17 +1168,21 @@ runBM();
 })();
 
 /* ---------- keyboard access to tables that scroll sideways ---------- */
-function markScrollers(){const used={};document.querySelectorAll(".scroll").forEach(s=>{const over=s.scrollWidth>s.clientWidth+2;
-  if(over){const box=s.closest(".card,.tool,.cheat,section");const h=box&&box.querySelector("h3,.tool-head,h2");let name=`Table${h?": "+h.textContent.replace(/\s+/g," ").trim().slice(0,60):""}`;
-    used[name]=(used[name]||0)+1;if(used[name]>1)name+=` (${used[name]})`;
-    s.tabIndex=0;s.setAttribute("role","region");s.setAttribute("aria-label",name+", scroll sideways to see more")}
-  else if(s.getAttribute("role")==="region"){s.removeAttribute("tabindex");s.removeAttribute("role");s.removeAttribute("aria-label")}})}
-addEventListener("load",markScrollers);let msT;addEventListener("resize",()=>{clearTimeout(msT);msT=setTimeout(markScrollers,200)});
-document.addEventListener("click",()=>setTimeout(markScrollers,50));
-
-/* ---------- start guide: open it when linked to ---------- */
-document.addEventListener("click",e=>{const a=e.target.closest('a[href="#guide"]');if(a){const g=$("#guide");g.open=true}});
-if(!store.get("lb-seen-guide",false)){const g=$("#guide");if(g&&!matchMedia("(max-width:700px)").matches)g.open=true;store.set("lb-seen-guide",true)}
+// A ResizeObserver reacts only when a table's box changes (load, rotation, a fold opening),
+// so nothing is measured on ordinary taps.
+const scrollNames={};
+function markScroll(s){
+  const over=s.scrollWidth>s.clientWidth+2;
+  if(over&&s.getAttribute("role")!=="region"){
+    const box=s.closest(".card,.tool,.cheat,section");const h=box&&box.querySelector("h3,.tool-head,h2");
+    let name=`Table${h?": "+h.textContent.replace(/\s+/g," ").trim().slice(0,60):""}`;scrollNames[name]=(scrollNames[name]||0)+1;if(scrollNames[name]>1)name+=` (${scrollNames[name]})`;
+    s.tabIndex=0;s.setAttribute("role","region");s.setAttribute("aria-label",name+", scroll sideways to see more");
+  }else if(!over&&s.getAttribute("role")==="region"){s.removeAttribute("tabindex");s.removeAttribute("role");s.removeAttribute("aria-label")}
+}
+const scrollRO="ResizeObserver" in window?new ResizeObserver(es=>es.forEach(e=>markScroll(e.target))):null;
+const watchScrolls=root=>(root||document).querySelectorAll(".scroll").forEach(s=>{if(scrollRO&&!s._ro){s._ro=1;scrollRO.observe(s)}});
+watchScrolls();
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)watchScrolls(n.matches&&n.matches(".scroll")?n.parentNode:n)}))).observe(document.querySelector("main"),{childList:true,subtree:true});
 
 /* ---------- reset ---------- */
 let resetArmed=false;
