@@ -569,3 +569,5 @@ p.read-text{line-height:1.75}
 @keyframes flash{0%,40%{background:var(--hi);box-shadow:0 0 0 6px var(--hi)}100%{background:transparent;box-shadow:none}}
 @media (prefers-reduced-motion: reduce){.flash{animation:none;outline:3px solid var(--hi)}}
 @media (max-width:700px){.search-btn{width:40px;height:40px}.linebar .wrap{gap:6px}}
+
+.fh-btn{display:block;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;letter-spacing:inherit;text-transform:inherit}

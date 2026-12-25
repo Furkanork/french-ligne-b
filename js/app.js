@@ -376,7 +376,7 @@ function runConj(){
   if(!r){out.innerHTML="<p>Type an infinitive ending in -er, -ir or -re (or -oir for the common irregulars).</p>";return}
   const etre=r.pop().etre;
   const narrow=matchMedia("(max-width:700px)").matches;
-  const t=(cols)=>narrow&&cols.length>2?t(cols.slice(0,2))+t(cols.slice(2)):`<div class="scroll"><table class="conj"><thead><tr><th></th>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${r.map((x,i)=>`<tr><td>${LBL[i]}</td>${cols.map(c=>`<td>${fr(x[c[1]])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const t=(cols)=>narrow&&cols.length>2?t(cols.slice(0,2))+t(cols.slice(2)):`<div class="scroll"><table class="conj"><thead><tr><th><span class="sr-only">Person</span></th>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${r.map((x,i)=>`<tr><td>${LBL[i]}</td>${cols.map(c=>`<td>${fr(x[c[1]])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   out.innerHTML=(etre?`<p class="small muted">Uses <b>être</b> in compound tenses, so the participle agrees.</p>`:"")+
     `<span class="eyebrow">Telling the past</span>`+t([["Imparfait <span class='gloss block'>was doing / used to do</span>","imp"],["Plus-que-parfait <span class='gloss block'>had done</span>","pqp"]])+
     `<span class="eyebrow" style="margin-top:14px">Plans, wishes, regrets</span>`+t([["Futur <span class='gloss block'>will do</span>","fut"],["Conditionnel <span class='gloss block'>would do</span>","con"],["Cond. passé <span class='gloss block'>would have done</span>","cp"],["Subjonctif <span class='gloss block'>(that) … do, after il faut que…</span>","sub"]]);
@@ -757,7 +757,7 @@ function runSearch(q){
   box._hits=hits.map(h=>h[0]);
 }
 function goTo(el){
-  const f=el.closest(".fold.collapsed");if(f)f.classList.remove("collapsed");
+  const f=el.closest(".fold.collapsed");if(f){f.classList.remove("collapsed");const b=f.querySelector(".fh-btn");if(b)b.setAttribute("aria-expanded","true")}
   const d=el.closest("details");if(d)d.open=true;
   el.scrollIntoView({block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2200);
 }
@@ -872,9 +872,13 @@ document.querySelectorAll(".station").forEach(st=>{
     f.classList.add("fold","collapsed");
     heads.forEach(h=>h.classList.add("fh"));
     const last=heads[heads.length-1];last.classList.add("fh-last");
-    heads.forEach(h=>{h.setAttribute("role","button");h.tabIndex=0;h.setAttribute("aria-expanded","false")});
-    const toggle=()=>{if(!MOBILE.matches)return;const c=f.classList.toggle("collapsed");heads.forEach(h=>h.setAttribute("aria-expanded",!c))};
-    heads.forEach(h=>{h.addEventListener("click",toggle);h.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}})});
+    // on phones the last heading gets a real <button> (a disclosure); on desktop nothing folds, so no button
+    const setBtn=on=>{const b=last.querySelector(".fh-btn");
+      if(on&&!b){const nb=document.createElement("button");nb.type="button";nb.className="fh-btn";nb.setAttribute("aria-expanded",String(!f.classList.contains("collapsed")));while(last.firstChild)nb.appendChild(last.firstChild);last.appendChild(nb)}
+      else if(!on&&b){while(b.firstChild)last.insertBefore(b.firstChild,b);b.remove()}};
+    setBtn(MOBILE.matches);MOBILE.addEventListener("change",e=>setBtn(e.matches));
+    const toggle=()=>{if(!MOBILE.matches)return;const c=f.classList.toggle("collapsed");const b=last.querySelector(".fh-btn");if(b)b.setAttribute("aria-expanded",String(!c))};
+    heads.forEach(h=>h.addEventListener("click",toggle));
   });
   const drillEl=st.querySelector("[data-drill]");
   if(drillEl){
@@ -1109,6 +1113,15 @@ runBM();
   $("#synIn").addEventListener("input",count);count();
   $("#synShow").addEventListener("click",()=>{$("#synModel").hidden=false;$("#synShow").remove()});
 })();
+
+/* ---------- keyboard access to tables that scroll sideways ---------- */
+function markScrollers(){const used={};document.querySelectorAll(".scroll").forEach(s=>{const over=s.scrollWidth>s.clientWidth+2;
+  if(over){const box=s.closest(".card,.tool,.cheat,section");const h=box&&box.querySelector("h3,.tool-head,h2");let name=`Table${h?": "+h.textContent.replace(/\s+/g," ").trim().slice(0,60):""}`;
+    used[name]=(used[name]||0)+1;if(used[name]>1)name+=` (${used[name]})`;
+    s.tabIndex=0;s.setAttribute("role","region");s.setAttribute("aria-label",name+", scroll sideways to see more")}
+  else if(s.getAttribute("role")==="region"){s.removeAttribute("tabindex");s.removeAttribute("role");s.removeAttribute("aria-label")}})}
+addEventListener("load",markScrollers);let msT;addEventListener("resize",()=>{clearTimeout(msT);msT=setTimeout(markScrollers,200)});
+document.addEventListener("click",()=>setTimeout(markScrollers,50));
 
 /* ---------- reset ---------- */
 let resetArmed=false;

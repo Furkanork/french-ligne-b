@@ -71,7 +71,7 @@
         <button class="tab" role="tab" type="button" data-tab="sprint" aria-selected="false">Conjugation sprint</button>
       </div>
     </div>
-    <p class="small muted ans-mode">Answers: <select id="ansMode"><option value="auto">tap first, then type once you know them</option><option value="typed">always type</option><option value="mc">always tap</option></select></p>
+    <p class="small muted ans-mode"><label for="ansMode">Answers:</label> <select id="ansMode"><option value="auto">tap first, then type once you know them</option><option value="typed">always type</option><option value="mc">always tap</option></select></p>
     <div id="hubPanel" style="margin-top:8px" role="tabpanel"></div>
   </div>
   <details class="card real-fr" id="realFrench">
@@ -474,7 +474,7 @@
     <div class="card">
       <span class="eyebrow">Countries and cities</span>
       <h3>à, en, au, aux</h3>
-      <div class="scroll"><table class="small"><thead><tr><th></th><th>in / to</th><th>from</th></tr></thead><tbody><tr><td>a city</td><td>à Paris</td><td>de Paris</td></tr><tr><td>feminine country (most end in -e)</td><td>en France, en Italie</td><td>de France</td></tr><tr><td>country starting with a vowel</td><td>en Iran, en Israël</td><td>d'Iran</td></tr><tr><td>masculine country</td><td>au Japon, au Canada, au Mexique</td><td>du Japon</td></tr><tr><td>plural country</td><td>aux États-Unis, aux Pays-Bas</td><td>des États-Unis</td></tr></tbody></table></div><p style="margin-top:8px"><button class="fr" data-say>Je viens du Japon, mais j'habite en France.</button></p>
+      <div class="scroll"><table class="small"><thead><tr><th><span class="sr-only">Item</span></th><th>in / to</th><th>from</th></tr></thead><tbody><tr><td>a city</td><td>à Paris</td><td>de Paris</td></tr><tr><td>feminine country (most end in -e)</td><td>en France, en Italie</td><td>de France</td></tr><tr><td>country starting with a vowel</td><td>en Iran, en Israël</td><td>d'Iran</td></tr><tr><td>masculine country</td><td>au Japon, au Canada, au Mexique</td><td>du Japon</td></tr><tr><td>plural country</td><td>aux États-Unis, aux Pays-Bas</td><td>des États-Unis</td></tr></tbody></table></div><p style="margin-top:8px"><button class="fr" data-say>Je viens du Japon, mais j'habite en France.</button></p>
     </div>
   </div>
   <div class="tool" style="margin-top:16px"><div class="tool-head"><span class="tag">Drill</span> à, de, or nothing?</div><div class="tool-body" data-drill="prepositions"></div></div>
@@ -747,7 +747,7 @@
       <h3>Register</h3>
       <p class="why">Natives switch between three Frenches.</p>
       <div class="cheat">
-        <div class="scroll"><table class="small"><thead><tr><th></th><th>familier <span class="gloss">slang</span></th><th>courant <span class="gloss">everyday</span></th><th>soutenu <span class="gloss">formal</span></th></tr></thead><tbody>
+        <div class="scroll"><table class="small"><thead><tr><th><span class="sr-only">Item</span></th><th>familier <span class="gloss">slang</span></th><th>courant <span class="gloss">everyday</span></th><th>soutenu <span class="gloss">formal</span></th></tr></thead><tbody>
           <tr><td class="gloss">book</td><td>un bouquin</td><td>un livre</td><td>un ouvrage</td></tr>
           <tr><td class="gloss">job</td><td>le boulot</td><td>le travail</td><td>l'emploi</td></tr>
           <tr><td class="gloss">car</td><td>une bagnole</td><td>une voiture</td><td>un véhicule</td></tr>
@@ -785,7 +785,7 @@
   <div class="card">
     <span class="eyebrow">The exams at a glance</span>
     <div class="scroll"><table>
-      <thead><tr><th></th><th>DELF B1</th><th>DELF B2</th></tr></thead>
+      <thead><tr><th><span class="sr-only">Item</span></th><th>DELF B1</th><th>DELF B2</th></tr></thead>
       <tbody>
         <tr><td>Structure</td><td colspan="2">4 parts, 25 points each: listening, reading, writing, speaking. Pass = 50/100 with at least 5/25 in every part.</td></tr>
         <tr><td colspan="3" class="small muted">Formats change from time to time: check France Éducation International before you register.</td></tr>
@@ -811,7 +811,7 @@
       <span class="eyebrow">Letters</span>
       <h3>Open and close in the right register</h3>
       <div class="scroll"><table class="small">
-        <thead><tr><th></th><th>Friend</th><th>Formal</th></tr></thead>
+        <thead><tr><th><span class="sr-only">Item</span></th><th>Friend</th><th>Formal</th></tr></thead>
         <tbody>
           <tr><td>Open</td><td>Salut Léa, / Chère Léa, <span class="gloss block">Hi Léa, / Dear Léa,</span></td><td>Madame, Monsieur, <span class="gloss block">Dear Sir or Madam,</span></td></tr>
           <tr><td>Purpose</td><td>Je t'écris pour te raconter… <span class="gloss block">I'm writing to tell you about…</span></td><td>Je me permets de vous écrire afin de… <span class="gloss block">I am writing to you in order to…</span></td></tr>
@@ -995,7 +995,7 @@
     <div class="card key">
       <span class="eyebrow">Passé simple</span>
       <h3>The endings</h3>
-      <div class="scroll"><table class="small"><thead><tr><th></th><th>parler</th><th>finir / vendre</th><th>vouloir</th></tr></thead><tbody><tr><td>je</td><td>parlai</td><td>finis / vendis</td><td>voulus</td></tr><tr><td>tu</td><td>parlas</td><td>finis / vendis</td><td>voulus</td></tr><tr><td>il / elle</td><td>parla</td><td>finit / vendit</td><td>voulut</td></tr><tr><td>nous</td><td>parlâmes</td><td>finîmes / vendîmes</td><td>voulûmes</td></tr><tr><td>vous</td><td>parlâtes</td><td>finîtes / vendîtes</td><td>voulûtes</td></tr><tr><td>ils / elles</td><td>parlèrent</td><td>finirent / vendirent</td><td>voulurent</td></tr></tbody></table></div><p class="small muted" style="margin-top:8px">In narration it does the job of the passé composé. The imparfait still paints the background.</p>
+      <div class="scroll"><table class="small"><thead><tr><th><span class="sr-only">Item</span></th><th>parler</th><th>finir / vendre</th><th>vouloir</th></tr></thead><tbody><tr><td>je</td><td>parlai</td><td>finis / vendis</td><td>voulus</td></tr><tr><td>tu</td><td>parlas</td><td>finis / vendis</td><td>voulus</td></tr><tr><td>il / elle</td><td>parla</td><td>finit / vendit</td><td>voulut</td></tr><tr><td>nous</td><td>parlâmes</td><td>finîmes / vendîmes</td><td>voulûmes</td></tr><tr><td>vous</td><td>parlâtes</td><td>finîtes / vendîtes</td><td>voulûtes</td></tr><tr><td>ils / elles</td><td>parlèrent</td><td>finirent / vendirent</td><td>voulurent</td></tr></tbody></table></div><p class="small muted" style="margin-top:8px">In narration it does the job of the passé composé. The imparfait still paints the background.</p>
     </div>
     <div class="card key">
       <span class="eyebrow">The irregulars</span>
@@ -1050,7 +1050,7 @@
     </div>
     <div class="card key">
       <span class="eyebrow">Instead of mettre, avoir, donner</span>
-      <h3></h3>
+      <h3>Three more verbs to upgrade</h3>
       <ul class="small">
         <li><b>mettre en place</b> → instaurer · <b>mettre en danger</b> → compromettre</li>
         <li><b>avoir</b> → disposer de, posséder, éprouver (a feeling)</li>
@@ -1066,7 +1066,7 @@
     <div class="card">
       <span class="eyebrow">Paronyms</span>
       <h3>Near-twins that change the meaning</h3>
-      <div class="scroll"><table class="small"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>une conjecture <span class='gloss'>a guess</span></td><td>la conjoncture <span class='gloss'>the economic situation</span></td></tr><tr><td>éminent <span class='gloss'>distinguished</span></td><td>imminent <span class='gloss'>about to happen</span></td></tr><tr><td>infliger <span class='gloss'>to inflict</span></td><td>affliger <span class='gloss'>to distress</span></td></tr><tr><td>l'effraction <span class='gloss'>breaking in</span></td><td>l'infraction <span class='gloss'>an offence</span></td></tr><tr><td>prolifique <span class='gloss'>prolific</span></td><td>prolixe <span class='gloss'>long-winded</span></td></tr><tr><td>l'acception <span class='gloss'>a sense of a word</span></td><td>l'acceptation <span class='gloss'>acceptance</span></td></tr><tr><td>perpétrer <span class='gloss'>to commit (a crime)</span></td><td>perpétuer <span class='gloss'>to perpetuate</span></td></tr></tbody></table></div>
+      <div class="scroll"><table class="small"><thead><tr><th><span class="sr-only">Item</span></th><th><span class="sr-only">Item</span></th></tr></thead><tbody><tr><td>une conjecture <span class='gloss'>a guess</span></td><td>la conjoncture <span class='gloss'>the economic situation</span></td></tr><tr><td>éminent <span class='gloss'>distinguished</span></td><td>imminent <span class='gloss'>about to happen</span></td></tr><tr><td>infliger <span class='gloss'>to inflict</span></td><td>affliger <span class='gloss'>to distress</span></td></tr><tr><td>l'effraction <span class='gloss'>breaking in</span></td><td>l'infraction <span class='gloss'>an offence</span></td></tr><tr><td>prolifique <span class='gloss'>prolific</span></td><td>prolixe <span class='gloss'>long-winded</span></td></tr><tr><td>l'acception <span class='gloss'>a sense of a word</span></td><td>l'acceptation <span class='gloss'>acceptance</span></td></tr><tr><td>perpétrer <span class='gloss'>to commit (a crime)</span></td><td>perpétuer <span class='gloss'>to perpetuate</span></td></tr></tbody></table></div>
     </div>
   </div>
   <div class="tool" style="margin-top:16px"><div class="tool-head"><span class="tag">Drill</span> Find the exact word</div><div class="tool-body" data-drill="motjuste"></div></div>
@@ -1102,7 +1102,7 @@
   <div class="card">
     <span class="eyebrow">The exams at a glance</span>
     <div class="scroll"><table>
-      <thead><tr><th></th><th>DALF C1</th><th>DALF C2</th></tr></thead>
+      <thead><tr><th><span class="sr-only">Item</span></th><th>DALF C1</th><th>DALF C2</th></tr></thead>
       <tbody>
         <tr><td>Structure</td><td>4 parts, 25 points each: listening, reading, writing, speaking. You choose one of two subject areas: humanities or sciences.</td><td>2 parts, 50 points each: listening + speaking, and reading + writing.</td></tr>
         <tr><td>Writing</td><td>A synthesis of two documents (~220 words), then an argued essay (~250 words)</td><td>A structured text (~700 words) built from a file of documents</td></tr>
